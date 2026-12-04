@@ -11,7 +11,7 @@
 
 <title>Conexión Local</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="estilo.css?v=19">
+<link rel="stylesheet" href="estilo.css?v=20">
 <meta name="theme-color" content="#0A74C2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -166,12 +166,13 @@ onAuthStateChanged(auth, async (user) => {
   
 </header>
 
-<!-- Botón flotante de WhatsApp -->
-<a href="https://wa.me/573242124682?text=Hola,%20me%20gustaría%20obtener%20más%20información" class="whatsapp-flotante" target="_blank" rel="noopener noreferrer">
-  <!-- Ícono SVG de WhatsApp -->
+<!-- Botón flotante tipo burbuja de chat -->
+<a href="https://wa.me/573000000000?text=Hola%20Conexi%C3%B3n%20Local,%20necesito%20ayuda" class="whatsapp-flotante" target="_blank" rel="noopener noreferrer">
+  <!-- (Opcional) Ícono pequeño de WhatsApp: si no lo quieres, borra este <svg>...</svg> -->
   <svg viewBox="0 0 32 32" class="whatsapp-icono" xmlns="http://www.w3.org/2000/svg">
     <path d="M16 2.003c-7.72 0-14 6.278-14 14 0 2.477.65 4.88 1.884 6.993l-1.996 7.29 7.458-1.956c2.052 1.134 4.35 1.734 6.654 1.734 7.72 0 14-6.28 14-14s-6.28-14-14-14zm0 25.617c-2.124 0-4.207-.568-6.03-1.648l-.432-.256-4.48 1.175 1.196-4.372-.28-.447c-1.187-1.897-1.815-4.103-1.815-6.353 0-6.61 5.378-11.987 11.987-11.987s11.987 5.378 11.987 11.987-5.377 11.99-11.987 11.99zm6.574-8.986c-.36-.18-2.13-.105-2.46-.118-.33-.013-.57-.018-.81.34s-.93 1.144-1.14 1.378c-.21.234-.42.264-.78.084-.36-.18-1.52-.56-2.9-1.792-1.07-1.22-1.79-2.73-2-3.09-.21-.36-.02-.555.16-.735.162-.162.36-.42.54-.63.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63-.09-.18-.81-1.955-1.11-2.675-.29-.7-.59-.605-.81-.615-.21-.01-.45-.01-.69-.01-.24 0-.63.09-.96.45s-1.26 1.23-1.26 3.003c0 1.77 1.29 3.483 1.47 3.723.18.24 2.54 3.882 6.15 5.443.86.37 1.53.593 2.05.76.86.273 1.64.234 2.26.14.69-.104 2.13-.87 2.43-1.71.3-.84.3-1.56.21-1.71-.09-.15-.33-.24-.69-.42z"/>
   </svg>
+  <span class="whatsapp-texto">¿En qué puede ayudarte <strong>Conexión Local</strong>?</span>
 </a>
 
 <!-- iOS Install Modal -->
@@ -2102,6 +2103,26 @@ const data = [
     services: ['Electrodomésticos', 'Electromenores', 'Celulares', 'iPhone', 'Servicio Técnico', 'Hogar', 'Neveras', 'Lavadoras', 'Estufas', 'Ollas', 'Televisores', 'Cabinas de sonido', 'Ventiladores', 'Crédito', 'Financiación', 'Tecnología', 'Forros', 'Cargadores'],
     img: './imagen/CM6.jpg',
     gallery: ['./imagen/CM6.jpg','./imagen/CM5.jpg','./imagen/CM7.jpg','./imagen/CM8.jpg','./imagen/CM9.jpg']
+
+  },
+
+
+  {
+    id: 67,
+    name: 'Drogeria Farmanuestra',
+    cat: 'salud',
+    desc: 'Servicio Inyectologia, glucometria y toma de presión arterial',
+    open: true,
+    address: 'Puerto Tejada, Cauca',
+    phone: '',
+    whatsapp: '',
+    facebook: '',
+    instagram: '',
+    email: '',
+    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
+    services: ['Servicio Inyectologia, glucometria y toma de presión arterial'],
+    img: './imagen/DrogueriaFarmaLogo.jpeg',
+    gallery: ['./imagen/Farma1.jpeg','./imagen/Farma2.jpeg','./imagen/Farma3.jpeg','./imagen/Farma4.jpeg']
 
   }
 
