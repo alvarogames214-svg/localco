@@ -11,7 +11,7 @@
 
 <title>Conexión Local</title>
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="estilo.css?v=20">
+<link rel="stylesheet" href="estilo.css?v=21">
 <meta name="theme-color" content="#0A74C2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2129,63 +2129,44 @@ const data = [
 
   {
     id: 68,
-    name: 'Almacén Madrid 2',
-    cat: 'servicio',
-    desc: 'Almacen con multiples articulos de utilidad',
+    name: 'Almacén Madrid 2 (Luz Marina Ocoro)',
+    cat: 'moda',
+    desc: 'Ofrecemos una amplia variedad de bolsos, mochilas, maletas, gorras, billeteras y accesorios de uso diario.',
     open: true,
-    address: 'Carrera 22 16-38',
+    address: 'Carrera 22 16-38 Barrio el centro frente al rio ',
     phone: '321 6748892',
     whatsapp: '',
     facebook: '',
     instagram: '',
     email: '',
     hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
-    services: ['Mochilas, Gorras , Billeteras, Bolsos, Maletas'],
+    services: ['Mochilas, Gorras , Billeteras, Bolsos, Maletas, Morrales casuales y ejecutivos'],
     img: './imagen/LogoAM.jpeg',
     gallery: ['./imagen/AM1.jpeg','./imagen/AM2.jpeg','./imagen/AM3.jpeg','./imagen/AM5.jpeg','./imagen/AM6.jpeg','./imagen/AM7.jpeg','./imagen/AM8.jpeg','./imagen/AM9.jpeg']
 
   },
 
-
   {
     id: 69,
-    name: 'Punto eléctrico y acabados Pacho ',
+    name: 'Punto eléctrico y acabados Pacho',
     cat: 'servicio',
     desc: 'Ofrece una amplia variedad de productos para la decoración y renovación de espacios residenciales y comerciales.',
     open: true,
-    address: 'Calle 21 A 21-39 La esperanza',
+    addresses: [
+      { address: 'Calle 21 A # 21-39, La Esperanza' },
+      { address: 'Carrera 22 con Calle 29 B # 06, Lucy Vente', reference: 'Frente al señor de los plátanos' }
+    ],
     phone: '3113088309',
     whatsapp: '3113088309',
     facebook: '',
     instagram: '',
     email: '',
-    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
-    services: ['Paneles decorativos para paredes, Baldosas con diferentes diseños, Rollos decorativos con diferentes diseños y texturas,Accesorios para instalación de iluminación ambiental,Herramientas para montaje'],
+    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: 8:00 am – 3:00 pm',
+    services: ['Paneles decorativos para paredes','Baldosas con diferentes diseños','Rollos decorativos con diferentes diseños y texturas','Accesorios para instalación de iluminación ambiental','Herramientas para montaje'],
     img: './imagen/PLogo.jpeg',
-    gallery: ['./imagen/P1.jpeg','./imagen/P2.jpeg','./imagen/P3.jpeg','./imagen/P4.jpeg','./imagen/P5.jpeg','./imagen/P6.jpeg','./imagen/P7.jpeg','./imagen/P8.jpeg','./imagen/P9.jpeg','./imagen/P10.jpeg','./imagen/P11.jpeg','./imagen/P12.jpeg','./imagen/P13.jpeg']
-
-  },
-
-
-  {
-    id: 70,
-    name: 'Punto eléctrico y acabados Pacho ',
-    cat: 'servicio',
-    desc: 'Ofrece una amplia variedad de productos para la decoración y renovación de espacios residenciales y comerciales.',
-    open: true,
-    address: 'Carera 22 con calle 29 B 06 Lucy Vente - Frente al señor de los plátanos',
-    phone: '3113088309',
-    whatsapp: '3113088309',
-    facebook: '',
-    instagram: '',
-    email: '',
-    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
-    services: ['Baldosas con diferentes diseños, Decorativos con diferentes diseños y texturas, Accesorios para instalación,Herramientas para montaje'],
-    img: './imagen/P2LOGO.jpeg',
-    gallery: ['./imagen/P2_1.jpeg','./imagen/P2_2.jpeg','./imagen/P2_3.jpeg','./imagen/P2_4.jpeg']
-
+    gallery: ['./imagen/P1.jpeg','./imagen/P2.jpeg','./imagen/P3.jpeg','./imagen/P4.jpeg','./imagen/P5.jpeg','./imagen/P6.jpeg','./imagen/P7.jpeg','./imagen/P8.jpeg','./imagen/P9.jpeg','./imagen/P10.jpeg','./imagen/P11.jpeg','./imagen/P12.jpeg','./imagen/P13.jpeg','./imagen/P2_1.jpeg','./imagen/P2_2.jpeg','./imagen/P2_3.jpeg','./imagen/P2_4.jpeg']
   }
-
+  
 
 
 
@@ -2560,13 +2541,24 @@ function renderHoursRows(hours) {
   }).join('');
 }
 
+// Direcciones del negocio: usa item.addresses (varias) o, si no existe, item.address (una)
+function getAddresses(item) {
+  if (Array.isArray(item.addresses) && item.addresses.length) return item.addresses;
+  return item.address ? [{ address: item.address, reference: item.reference }] : [];
+}
+
 // Enlace de "Cómo llegar": maps (enlace directo) > lat/lng (pin exacto) > nombre + dirección
-function buildMapsUrl(item) {
-  if (item.maps) return item.maps;
-  if (item.lat != null && item.lng != null)
-    return `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}`;
-  if (!item.address) return null;
-  const q = encodeURIComponent(`${item.name.trim()}, ${item.address}, Puerto Tejada, Cauca, Colombia`);
+// idx = cuál dirección usar (0 = la primera)
+function buildMapsUrl(item, idx = 0) {
+  const loc = getAddresses(item)[idx] || {};
+  const maps = loc.maps || (idx === 0 ? item.maps : null);
+  if (maps) return maps;
+  const lat = loc.lat ?? (idx === 0 ? item.lat : null);
+  const lng = loc.lng ?? (idx === 0 ? item.lng : null);
+  if (lat != null && lng != null)
+    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+  if (!loc.address) return null;
+  const q = encodeURIComponent(`${item.name.trim()}, ${loc.address}, Puerto Tejada, Cauca, Colombia`);
   return `https://www.google.com/maps/dir/?api=1&destination=${q}`;
 }
 
@@ -2615,7 +2607,7 @@ function openModal(id) {
     mapBtn.style.opacity = '1';
     mapBtn.style.pointerEvents = 'auto';
     mapPlaceholder.href = mapsUrl;
-    mapLabel.textContent = item.address || 'Ver en Google Maps';
+    mapLabel.textContent = getAddresses(item)[0]?.address || 'Ver en Google Maps';
     mapBox.style.cursor = 'pointer';
   } else {
     mapBtn.href = '#';
@@ -2628,7 +2620,15 @@ function openModal(id) {
 
   // 3. Horarios y dirección (con referencia opcional: item.reference)
   let sched = '';
-  if (item.address) sched += `<div class="ms-row"><i class="fas fa-map-marker-alt"></i><div><div>${item.address}</div>${item.reference ? `<div class="ms-ref">${item.reference}</div>` : ''}</div></div>`;
+  const addrs = getAddresses(item);
+  addrs.forEach((a, i) => {
+    const url = addrs.length > 1 ? buildMapsUrl(item, i) : null;
+    const link = url
+      ? `<a class="ms-dir" href="${url}" target="_blank" rel="noopener noreferrer"><i class="fas fa-location-arrow"></i> Cómo llegar</a>`
+      : '';
+    sched += `<div class="ms-row"><i class="fas fa-map-marker-alt"></i><div><div>${a.address}</div>${a.reference ? `<div class="ms-ref">${a.reference}</div>` : ''}${link}</div></div>`;
+  });
+
   if (item.hours)   sched += `<div class="ms-row"><i class="fas fa-clock"></i><div class="hours-list">${renderHoursRows(item.hours)}</div></div>`;
   const schedEl = document.getElementById('modalSchedule');
   schedEl.innerHTML = sched ? `<div class="ms-title">Horarios y dirección</div>${sched}` : '';
@@ -2684,7 +2684,7 @@ document.getElementById('searchInput').addEventListener('input', e => {
       item.name        || '',
       item.desc        || '',
       item.cat         || '',
-      item.address     || '',
+      getAddresses(item).map(a => `${a.address} ${a.reference || ''}`).join(' '),
       item.email       || '',
       item.facebook    || '',
       item.instagram   || '',

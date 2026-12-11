@@ -3515,6 +3515,8 @@ body.dark .softgate-google-btn {
 .ms-row + .ms-row { margin-top: 12px; }
 .ms-row > i { width: 18px; text-align: center; margin-top: 3px; color: var(--primary); flex-shrink: 0; }
 .ms-ref { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.ms-dir { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--primary-ink); text-decoration: none; }
+.ms-dir:hover { text-decoration: underline; }
 .ms a { color: var(--primary-ink); font-weight: 600; text-decoration: none; }
 .ma-desc { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin-bottom: 14px; }
 .ms .services-tags { margin-bottom: 0; }
