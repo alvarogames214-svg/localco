@@ -642,10 +642,10 @@ onAuthStateChanged(auth, async (user) => {
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" aria-label="Navegación principal">
   <button class="nav-item active" id="navInicio" onclick="goHome()" aria-label="Inicio"><i class="fas fa-home" aria-hidden="true"></i><span>Inicio</span></button>
+  <button class="nav-item" id="navOportunidades" onclick="goToOportunidades()" aria-label="Empleo"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Empleo</span></button>
   <button class="nav-item" id="navExplorar" onclick="goToExplorar()" aria-label="Explorar"><i class="fas fa-compass" aria-hidden="true"></i><span>Explorar</span></button>
   <button class="nav-item" id="navFavoritos" onclick="showFavsNav()" aria-label="Favoritos"><i class="fas fa-heart" aria-hidden="true"></i><span>Favoritos</span></button>
   <button class="nav-item" id="navNoticias" onclick="goToNoticias()" aria-label="Noticias"><i class="fas fa-newspaper" aria-hidden="true"></i><span>Noticias</span></button>
-  <button class="nav-item" id="navOportunidades" onclick="goToOportunidades()" aria-label="Empleo"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Empleo</span></button>
 </nav>
 
 <!-- PROFILE / LOGIN PANEL -->
@@ -2138,7 +2138,7 @@ const data = [
     facebook: '',
     instagram: '',
     email: '',
-    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
+    hours: 'Lun–Sáb 7:30 am - 5:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
     services: ['Mochilas, Gorras , Billeteras, Bolsos, Maletas, Morrales casuales y ejecutivos'],
     img: './imagen/LogoAM.jpeg',
     gallery: ['./imagen/AM1.jpeg','./imagen/AM2.jpeg','./imagen/AM3.jpeg','./imagen/AM5.jpeg','./imagen/AM6.jpeg','./imagen/AM7.jpeg','./imagen/AM8.jpeg','./imagen/AM9.jpeg']
@@ -2160,12 +2160,68 @@ const data = [
     facebook: '',
     instagram: '',
     email: '',
-    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: 8:00 am – 3:00 pm',
+    hours: 'Lun–Sáb 7:30 am - 5:00 pm · Dom 8:00 am – 4:00 pm · Fest: 8:00 am – 3:00 pm',
     services: ['Paneles decorativos para paredes','Baldosas con diferentes diseños','Rollos decorativos con diferentes diseños y texturas','Accesorios para instalación de iluminación ambiental','Herramientas para montaje'],
     img: './imagen/PLogo.jpeg',
     gallery: ['./imagen/P1.jpeg','./imagen/P2.jpeg','./imagen/P3.jpeg','./imagen/P4.jpeg','./imagen/P5.jpeg','./imagen/P6.jpeg','./imagen/P7.jpeg','./imagen/P8.jpeg','./imagen/P9.jpeg','./imagen/P10.jpeg','./imagen/P11.jpeg','./imagen/P12.jpeg','./imagen/P13.jpeg','./imagen/P2_1.jpeg','./imagen/P2_2.jpeg','./imagen/P2_3.jpeg','./imagen/P2_4.jpeg']
-  }
-  
+  },
+
+
+  {
+    id: 70,
+    name: 'karenp Accesorios',
+    cat: 'belleza',
+    desc: 'Venta de accesorios y joyería de diseño, con una selección de collares, pulseras, aretes, anillos y piezas decorativas',
+    open: true,
+    address: '',
+    phone: '',
+    whatsapp: '',
+    facebook: '',
+    instagram: 'https://www.instagram.com/karenp_accesorios/',
+    email: '',
+    hours: 'Lun–Sáb 7:30 am - 5:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
+    services: ['Collares, Aretes , Pulseras, Pulseras, accesorios complementarios, brazaletes'],
+    img: './imagen/logok.jpg',
+    gallery: ['./imagen/K_1.jpg','./imagen/K_2.jpeg','./imagen/K_v.mp4','./imagen/K_3.jpg','./imagen/K_4.jpeg','./imagen/K_5.jpg','./imagen/K_6.jpg','./imagen/k_7.jpg']
+
+  },
+
+  {
+    id: 71,
+    name: 'Bomberos Puerto Tejada',
+    cat: 'servicio',
+    desc: 'Capacitaciones en Seguridad Industrial (APH, Manejo de Extintores, Evacuación en emergencias, brigadas de emergencias',
+    open: true,
+    address: 'Calle 17 con Carrera 22 Esquina',
+    phone: '3183353896',
+    whatsapp: '',
+    facebook: '',
+    instagram: ' https://www.facebook.com/profile.php?id=61555745267544&sk=about',
+    email: 'bomberos.puertotejada@gmail.com',
+    hours: 'Lun–Sáb 7:30 am - 7:00 pm · Dom 8:00 am – 4:00 pm · Fest: cerrado 8:00 am – 3:00 pm',
+    services: ['Recarga y Mantenimiento de extintores, Organización de extintores , Inspección de extintores,Servicio de Ambulancia, Servicio de Carrotanque (Abastecimiento de agua, Regado y lavado de Vías, Prueba de acueducto)'],
+    img: './imagen/BomberoLogo.jpg',
+    gallery: ['./imagen/Bombero.jpg','./imagen/Bombero2.jpeg','./imagen/Bombero3.jpg']
+  },
+
+  {
+    id: 72,
+    name: 'Hogar con estilo KD',
+    cat: 'educacion',
+    desc: 'Institución educativa dedicada a la formación académica por ciclos, diseñada para que jóvenes y adultos cursen y culminen sus estudios de primaria y bachillerato de manera acelerada',
+    open: true,
+    address: 'calle 19 # 18 - 46 barrio Antonio Nariño, 191501',
+    phone: '321 7036475',
+    whatsapp: '3217036475',
+    facebook: 'https://www.facebook.com/Jhihanyhellen',
+    instagram: 'https://www.instagram.com/hogarconestilokd/',
+    email: '',
+    hours: '',
+    services: ['Ciclo 1: Grados 1°, 2° y 3° (10 meses), Ciclo 2: Grados 4° y 5° (10 meses), Ciclo 3: Grados 6° y 7° (10 meses),Ciclo 4: Grados 8° y 9° (10 meses),Ciclo 5: Grado 10° (6 meses),Ciclo 6: Grado 11° (6 meses)'],
+    img: './imagen/cicaba.jpeg',
+    gallery: ['']
+
+  },
 
 
 

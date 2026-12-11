@@ -1226,12 +1226,18 @@ body.dark .bottom-nav {
   --nav-color: #3498DB;
   --nav-pill: #EBF5FB;
   --nav-border: rgba(52, 152, 219, 0.30);
+
+
+
+  
 }
-.nav-item:nth-child(2) { /* Explorar - Verde Azulado */
-  --nav-muted: #66A8A1;
-  --nav-color: #0D9488;
-  --nav-pill: #CCFBF1;
-  --nav-border: rgba(13, 148, 136, 0.30);
+.nav-item:nth-child(2) { /* Empleo - Ámbar Profesional */
+  --nav-muted: #C29663;
+  --nav-color: #D97706;
+  --nav-pill: #FEF3C7;
+  --nav-border: rgba(217, 119, 6, 0.30);
+
+
 }
 .nav-item:nth-child(3) { /* Favoritos - Rojo Coral / Carmesí */
   --nav-muted: #C97A8B;
@@ -1245,11 +1251,13 @@ body.dark .bottom-nav {
   --nav-pill: #EEF2FF;
   --nav-border: rgba(79, 70, 229, 0.30);
 }
-.nav-item:nth-child(5) { /* Empleo - Ámbar Profesional */
-  --nav-muted: #C29663;
-  --nav-color: #D97706;
-  --nav-pill: #FEF3C7;
-  --nav-border: rgba(217, 119, 6, 0.30);
+
+.nav-item:nth-child(5) { /* Explorar - Verde Azulado */
+  --nav-muted: #66A8A1;
+  --nav-color: #0D9488;
+  --nav-pill: #CCFBF1;
+  --nav-border: rgba(13, 148, 136, 0.30);
+
 }
 
 /* Estado en reposo: conserva su color en versión apagada */
