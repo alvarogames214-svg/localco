@@ -1,5 +1,5 @@
 /* Conexión Local — Service Worker */
-const CACHE_NAME = 'conexion-local-v23'; // ← sube la versión para forzar actualización
+const CACHE_NAME = 'conexion-local-v24'; // ← sube la versión para forzar actualización
 const APP_SHELL = [
   './',
   './index.html',
@@ -115,3 +115,6 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+
+
